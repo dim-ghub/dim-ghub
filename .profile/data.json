@@ -1,10 +1,14 @@
 {
- "key": "4acbc116",
- "stars": 156,
- "contributions": 1289,
- "repos": 92,
+ "key": "38cec511",
+ "stars": 159,
+ "contributions": 1371,
+ "repos": 93,
  "followers": 56,
  "languages": [
+  [
+   "Rust",
+   2621365
+  ],
   [
    "Python",
    812645
@@ -19,7 +23,7 @@
   ],
   [
    "Java",
-   282936
+   309085
   ],
   [
    "JavaScript",
@@ -28,10 +32,6 @@
   [
    "QML",
    154231
-  ],
-  [
-   "TypeScript",
-   66770
   ]
  ],
  "days": [
@@ -52,17 +52,17 @@
     "today": false
    },
    {
-    "c": 8,
+    "c": 10,
     "day": 18,
     "today": false
    },
    {
-    "c": 0,
+    "c": 2,
     "day": 19,
     "today": false
    },
    {
-    "c": 22,
+    "c": 24,
     "day": 20,
     "today": false
    },
@@ -79,27 +79,27 @@
     "today": false
    },
    {
-    "c": 4,
+    "c": 5,
     "day": 23,
     "today": false
    },
    {
-    "c": 6,
+    "c": 7,
     "day": 24,
     "today": false
    },
    {
-    "c": 1,
+    "c": 4,
     "day": 25,
     "today": false
    },
    {
-    "c": 0,
+    "c": 2,
     "day": 26,
     "today": false
    },
    {
-    "c": 1,
+    "c": 5,
     "day": 27,
     "today": false
    },
@@ -331,6 +331,15 @@
    "topics": []
   },
   {
+   "name": "villagernews-java",
+   "url": "https://github.com/dim-ghub/villagernews-java",
+   "text": "",
+   "fork": false,
+   "stars": 4,
+   "language": "Java",
+   "topics": []
+  },
+  {
    "name": "CaelestiaSites",
    "url": "https://github.com/dim-ghub/CaelestiaSites",
    "text": "Live, dynamic webpage theming for Firefox powered by Caelestia. Injects your system colors into every website in real-time without refreshing.",
@@ -349,21 +358,21 @@
    "topics": []
   },
   {
-   "name": "villagernews-java",
-   "url": "https://github.com/dim-ghub/villagernews-java",
-   "text": "",
-   "fork": false,
-   "stars": 3,
-   "language": "Java",
-   "topics": []
-  },
-  {
    "name": "Wallbash-TUIs",
    "url": "https://github.com/dim-ghub/Wallbash-TUIs",
    "text": "",
    "fork": false,
    "stars": 3,
    "language": "Shell",
+   "topics": []
+  },
+  {
+   "name": "Accord",
+   "url": "https://github.com/dim-ghub/Accord",
+   "text": "",
+   "fork": false,
+   "stars": 2,
+   "language": "Rust",
    "topics": []
   },
   {
