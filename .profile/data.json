@@ -1,9 +1,9 @@
 {
- "key": "580a4e4f",
- "stars": 159,
+ "key": "5ec32905",
+ "stars": 160,
  "contributions": 1407,
  "repos": 94,
- "followers": 56,
+ "followers": 57,
  "languages": [
   [
    "Rust",
@@ -375,6 +375,15 @@
    "topics": []
   },
   {
+   "name": "gtavxr-linux",
+   "url": "https://github.com/dim-ghub/gtavxr-linux",
+   "text": "Run GTAVXR (GTA V VR mod) on Linux with Proton: setup scripts, Wine crash fix, Monado test setup",
+   "fork": false,
+   "stars": 3,
+   "language": "Shell",
+   "topics": []
+  },
+  {
    "name": "valenced-materialyou",
    "url": "https://github.com/dim-ghub/valenced-materialyou",
    "text": "",
@@ -399,15 +408,6 @@
    "fork": false,
    "stars": 2,
    "language": "Python",
-   "topics": []
-  },
-  {
-   "name": "gtavxr-linux",
-   "url": "https://github.com/dim-ghub/gtavxr-linux",
-   "text": "Run GTAVXR (GTA V VR mod) on Linux with Proton: setup scripts, Wine crash fix, Monado test setup",
-   "fork": false,
-   "stars": 2,
-   "language": "Shell",
    "topics": []
   },
   {
