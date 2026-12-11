@@ -1,6 +1,6 @@
 {
- "key": "153f72f0",
- "stars": 160,
+ "key": "2ee94a59",
+ "stars": 159,
  "contributions": 1409,
  "repos": 95,
  "followers": 57,
@@ -191,7 +191,7 @@
    "url": "https://github.com/dim-ghub/Withdrawal",
    "text": "A multi instance launcher for the Roblox for Linux runtime Sober.",
    "fork": false,
-   "stars": 27,
+   "stars": 26,
    "language": "Python",
    "topics": [
     "linux",
