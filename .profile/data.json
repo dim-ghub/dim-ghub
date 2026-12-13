@@ -1,5 +1,5 @@
 {
- "key": "7f2cff23",
+ "key": "82e0a29e",
  "stars": 160,
  "contributions": 1415,
  "repos": 95,
@@ -35,43 +35,6 @@
   ]
  ],
  "days": [
-  [
-   {
-    "c": 0,
-    "day": 22,
-    "today": false
-   },
-   {
-    "c": 5,
-    "day": 23,
-    "today": false
-   },
-   {
-    "c": 6,
-    "day": 24,
-    "today": false
-   },
-   {
-    "c": 4,
-    "day": 25,
-    "today": false
-   },
-   {
-    "c": 2,
-    "day": 26,
-    "today": false
-   },
-   {
-    "c": 5,
-    "day": 27,
-    "today": false
-   },
-   {
-    "c": 0,
-    "day": 28,
-    "today": false
-   }
-  ],
   [
    {
     "c": 0,
@@ -143,12 +106,25 @@
    {
     "c": 0,
     "day": 12,
-    "today": true
+    "today": false
    }
+  ],
+  [
+   {
+    "c": 0,
+    "day": 13,
+    "today": true
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
   ]
  ],
  "streak": {
-  "current": 4,
+  "current": 0,
   "longest": 17
  },
  "pins": [
@@ -157,7 +133,7 @@
    "url": "https://github.com/AstraSuite/Atlas",
    "text": "Native Caelestia File Manager",
    "fork": false,
-   "stars": 32,
+   "stars": 33,
    "language": "QML",
    "topics": []
   },
@@ -175,7 +151,7 @@
    "url": "https://github.com/AstraSuite/Airlock",
    "text": "A beautiful m3expressive greetd frontend based on Caelestia",
    "fork": false,
-   "stars": 61,
+   "stars": 62,
    "language": "QML",
    "topics": []
   }
