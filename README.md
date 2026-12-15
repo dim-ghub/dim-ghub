@@ -1,23 +1,24 @@
+<!-- Built by profile/build.py from profile/config.json. Edit those, not this file. -->
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Hi, I&#x27;m DiM"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/pole/header-dark.svg"><img src="assets/pole/header-light.svg" width="100%" alt="DiM: I build shells and material design apps for Linux"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg"><img src="assets/about-light.svg" width="100%" alt="About me"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/pole/divider-dark.svg"><img src="assets/pole/divider-light.svg" width="100%" alt=""></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" width="100%" alt="Tech stack"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/pole/head-build-dark.svg"><img src="assets/pole/head-build-light.svg" width="49%" alt="Build"></picture>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="assets/pole/head-design-dark.svg"><img src="assets/pole/head-design-light.svg" width="49%" alt="Design"></picture><br>
+<a href="https://github.com/AstraSuite/Atlas"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pole/row-build-atlas-dark.svg"><img src="assets/pole/row-build-atlas-light.svg" width="49%" alt="Atlas, file manager"></picture></a>&nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="assets/pole/row-design-dimension-dark.svg"><img src="assets/pole/row-design-dimension-light.svg" width="49%" alt="DiMension, Discord server"></picture><br>
+<a href="https://github.com/dim-ghub/midnight-shell"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pole/row-build-midnight-shell-dark.svg"><img src="assets/pole/row-build-midnight-shell-light.svg" width="49%" alt="midnight-shell, Caelestia++"></picture></a>&nbsp;<a href="https://github.com/dim-ghub/Bibata-Caelestia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pole/row-design-bibata-caelestia-dark.svg"><img src="assets/pole/row-design-bibata-caelestia-light.svg" width="49%" alt="Bibata-Caelestia, cursors"></picture></a><br>
+<a href="https://github.com/AstraSuite/Airlock"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pole/row-build-airlock-dark.svg"><img src="assets/pole/row-build-airlock-light.svg" width="49%" alt="Airlock, greetd login"></picture></a>&nbsp;<a href="https://github.com/dim-ghub/Caelestia-Grub"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pole/row-design-caelestia-grub-dark.svg"><img src="assets/pole/row-design-caelestia-grub-light.svg" width="49%" alt="Caelestia-Grub, boot menu"></picture></a><br>
+<a href="https://github.com/dim-ghub/Accord"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pole/row-build-accord-dark.svg"><img src="assets/pole/row-build-accord-light.svg" width="49%" alt="Accord, Matrix client"></picture></a>&nbsp;<a href="https://github.com/dim-ghub/Caelestia-Plymouth"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pole/row-design-caelestia-plymouth-dark.svg"><img src="assets/pole/row-design-caelestia-plymouth-light.svg" width="49%" alt="Caelestia-Plymouth, boot splash"></picture></a>
 
-<a href="https://github.com/AstraSuite/Atlas"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-atlas-dark.svg"><img src="assets/project-atlas-light.svg" width="49%" alt="Atlas"></picture></a>&nbsp;<a href="https://github.com/dim-ghub/midnight-shell"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-midnight-shell-dark.svg"><img src="assets/project-midnight-shell-light.svg" width="49%" alt="midnight-shell"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/pole/stats-dark.svg"><img src="assets/pole/stats-light.svg" width="100%" alt="GitHub numbers"></picture>
 
-<a href="https://github.com/AstraSuite/Airlock"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-airlock-dark.svg"><img src="assets/project-airlock-light.svg" width="49%" alt="Airlock"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/pole/stack-dark.svg"><img src="assets/pole/stack-light.svg" width="100%" alt="Stack: QML, Rust, Python, Shell, C++, Hyprland, Figma"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="GitHub activity"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/streak-dark.svg"><img src="assets/streak-light.svg" width="100%" alt="Streak"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/wave-dark.svg"><img src="assets/wave-light.svg" width="100%" alt=""></picture>
-
-<a href="https://dim.contact"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-1-dark.svg"><img src="assets/button-1-light.svg" width="auto" alt="My website"></picture></a>&nbsp;&nbsp;<a href="https://github.com/dim-ghub?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-2-dark.svg"><img src="assets/button-2-light.svg" width="auto" alt="All repositories"></picture></a>
-
-<a href="https://metawka.github.io/expressive-profile/?from=dim-ghub"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/credit-dark.svg"><img src="assets/credit-light.svg" width="auto" alt="Made with Expressive Profile"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/pole/divider-dark.svg"><img src="assets/pole/divider-light.svg" width="100%" alt=""></picture>
 
 </div>
+
+<p align="right">
+<a href="https://dim.contact"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pole/button-dim-contact-dark.svg"><img src="assets/pole/button-dim-contact-light.svg" width="123" alt="dim.contact"></picture></a>&nbsp;<a href="https://github.com/dim-ghub?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pole/button-all-repositories-dark.svg"><img src="assets/pole/button-all-repositories-light.svg" width="149" alt="All repositories"></picture></a>
+</p>

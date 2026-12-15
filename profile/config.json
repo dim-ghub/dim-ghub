@@ -1,0 +1,34 @@
+{
+  "login": "dim-ghub",
+  "name": "DiM",
+  "tagline": "I build shells and material design apps for Linux",
+  "columns": [
+    {
+      "title": "Build",
+      "glyph": "cookie4",
+      "stars": true,
+      "items": [
+        {"name": "Atlas", "blurb": "file manager", "repo": "AstraSuite/Atlas"},
+        {"name": "midnight-shell", "blurb": "Caelestia++", "repo": "dim-ghub/midnight-shell"},
+        {"name": "Airlock", "blurb": "greetd login", "repo": "AstraSuite/Airlock"},
+        {"name": "Accord", "blurb": "Matrix client", "repo": "dim-ghub/Accord"}
+      ]
+    },
+    {
+      "title": "Design",
+      "glyph": "clover4",
+      "stars": false,
+      "items": [
+        {"name": "DiMension", "blurb": "Discord server", "url": ""},
+        {"name": "Bibata-Caelestia", "blurb": "cursors", "repo": "dim-ghub/Bibata-Caelestia"},
+        {"name": "Caelestia-Grub", "blurb": "boot menu", "repo": "dim-ghub/Caelestia-Grub"},
+        {"name": "Caelestia-Plymouth", "blurb": "boot splash", "repo": "dim-ghub/Caelestia-Plymouth"}
+      ]
+    }
+  ],
+  "stack": ["QML", "Rust", "Python", "Shell", "C++", "Hyprland", "Figma"],
+  "buttons": [
+    {"label": "dim.contact", "url": "https://dim.contact", "filled": true},
+    {"label": "All repositories", "url": "https://github.com/dim-ghub?tab=repositories", "filled": false}
+  ]
+}
