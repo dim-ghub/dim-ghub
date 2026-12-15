@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Builds the profile README and its animated SVGs in my line style.
+The avatar is profile/avatar.gif (my own profile picture GIF) when present.
 
 Reads profile/config.json (what to show) and profile/data.json (cached numbers),
 refreshes the numbers from the GitHub API when a token is set (GH_TOKEN or GITHUB_TOKEN),
 then writes assets/pole/*-dark.svg and *-light.svg plus README.md.
 Python standard library only.
 """
-import json, math, os, sys, urllib.request, urllib.error
+import base64, json, math, os, sys, urllib.request, urllib.error
 from xml.sax.saxutils import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -213,8 +214,17 @@ def header(t):
             f'<circle cx="{AX:.1f}" cy="{AY:.1f}" r="{AR:.1f}" fill="#000"/></mask></defs>')
     banner = (f'<g mask="url(#cut)"><path d="{shape_d}" fill="#000" stroke="{t["line"]}" stroke-width="1.3"/>'
               f'<g clip-path="url(#banner)">{rings}{sky}{bright}</g></g>')
-    av = (f'<circle cx="{AX:.1f}" cy="{AY:.1f}" r="{AI:.1f}" fill="#000" stroke="rgba(255,255,255,.28)" stroke-width="1.3"/>'
-          + mark(AX, AY, 2 * AI))
+    gif = os.path.join(HERE, 'avatar.gif')
+    if os.path.exists(gif):
+        # the real profile picture GIF, cropped to a circle the way Discord shows it
+        data = base64.b64encode(open(gif, 'rb').read()).decode()
+        defs = defs.replace('</defs>', f'<clipPath id="avatar"><circle cx="{AX:.1f}" cy="{AY:.1f}" r="{AI:.1f}"/></clipPath></defs>')
+        pic = (f'<image href="data:image/gif;base64,{data}" x="{AX - AI:.1f}" y="{AY - AI:.1f}" width="{2 * AI:.1f}" height="{2 * AI:.1f}" '
+               f'clip-path="url(#avatar)" preserveAspectRatio="xMidYMid slice"/>')
+    else:
+        pic = mark(AX, AY, 2 * AI)              # drawn fallback when no GIF is in profile/
+    av = (f'<circle cx="{AX:.1f}" cy="{AY:.1f}" r="{AI:.1f}" fill="#000"/>' + pic +
+          f'<circle cx="{AX:.1f}" cy="{AY:.1f}" r="{AI:.1f}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.3"/>')
     txt = (f'<text x="{27 * k:.1f}" y="{380 * k:.1f}" font-size="{44 * k:.1f}" font-weight="700" fill="{t["fg"]}">{escape(CFG["name"])}</text>'
            f'<text x="{27 * k:.1f}" y="{412 * k:.1f}" font-size="19" fill="{t["text"]}">{escape(CFG["tagline"])}</text>')
     return svg(W, HH, defs + banner + av + txt, f'{CFG["name"]}: {CFG["tagline"]}')
