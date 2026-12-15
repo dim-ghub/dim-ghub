@@ -88,16 +88,85 @@ I_PATH = ("M436.66,166.82C444.64,168.44 454.45,168.09 460.61,171.68C466.77,175.2
           "C504.12,546.91 513.93,546.56 521.91,548.18")
 CX, CY, VB = 479.28, 357.50, 1203.72
 
+def _beziers(d):
+    """Cubic segments of a path made of one M and C commands (all the mark's strokes are)."""
+    nums = [float(v) for v in d.replace('M', ' ').replace('C', ' ').replace(',', ' ').split()]
+    pts = list(zip(nums[0::2], nums[1::2]))
+    return pts[0], [pts[i:i + 3] for i in range(1, len(pts), 3)]
+
+def _length(d):
+    p0, segs = _beziers(d); total = 0
+    for a, b, c in segs:
+        prev = p0
+        for i in range(1, 41):
+            t = i / 40; u = 1 - t
+            q = (u**3 * p0[0] + 3 * u * u * t * a[0] + 3 * u * t * t * b[0] + t**3 * c[0],
+                 u**3 * p0[1] + 3 * u * u * t * a[1] + 3 * u * t * t * b[1] + t**3 * c[1])
+            total += math.dist(prev, q); prev = q
+        p0 = c
+    return total
+
+# The i, split at its middle node so each half can grow from its own end toward the centre
+_MID = I_PATH.index('C479.67,365.40')          # the segment before this ends on the centre point 479.28,357.50
+I_TOP = I_PATH[:_MID]
+I_BOT = 'M479.28,357.50' + I_PATH[_MID:]
+
+# Timeline of the final DiM-profile.gif (5.08 s loop): hold, springy half turn, pause, erase in the pen's
+# direction (strokes together, then the dots shrink), a blank beat, draw-on (strokes together, then the dots pop in), hold.
+LOOP = 5.08
+SPIN0, SPIN_T = 0.5, 1.2
+ERASE0, ERASE1, DOTS_OUT = 1.8, 2.5, 2.7
+DRAW0, DRAW1, DOTS_IN = 3.03, 4.53, 4.83
+
+def _spin_values():
+    """Damped spring (damping ratio 0.6): crosses 180 at about 0.44 s, swings about 17 degrees past, settles by 1.2 s."""
+    z, wn = 0.6, 6.29; wd = wn * math.sqrt(1 - z * z)
+    times, vals = [0, SPIN0], [0, 0]
+    for i in range(1, 31):
+        t = SPIN_T * i / 30
+        err = math.exp(-z * wn * t) * (math.cos(wd * t) + z / math.sqrt(1 - z * z) * math.sin(wd * t))
+        w = min(1, max(0, (SPIN_T - t) / 0.3)); w = w * w * (3 - 2 * w)      # fade the last bit of error out so it lands exactly
+        times.append(SPIN0 + t); vals.append(180 * (1 - err * (w if t > SPIN_T - 0.3 else 1)))
+    times.append(LOOP); vals.append(180)
+    return times, vals
+
+def _kt(times):
+    return ';'.join(f'{t / LOOP:.4f}' for t in times)
+
+def _stroke_anim(L, from_end):
+    """Dash offsets on a 1-on-2-off pattern (in path lengths) so erase and redraw both run in the pen's direction
+    and the offset only ever moves one way, so the loop never flashes. from_end: the pen starts at the path's end."""
+    sg = 1 if from_end else -1
+    vals = [0, 0, 1.05, 1.95, 3, 3]
+    times = [0, ERASE0, ERASE1, DRAW0, DRAW1, LOOP]
+    v = ';'.join(f'{sg * x * L:.1f}' for x in vals)
+    return (f' stroke-dasharray="{L:.1f} {2 * L:.1f}" stroke-dashoffset="0">'
+            f'<animate attributeName="stroke-dashoffset" values="{v}" keyTimes="{_kt(times)}" dur="{LOOP}s" repeatCount="indefinite" '
+            f'calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;.4 0 .2 1;0 0 1 1"/>'
+            # belt and braces: also hide the stroke while it is fully erased, so no renderer leaves a round-cap speck
+            f'<animate attributeName="stroke-opacity" values="1;1;0;0;1;1" keyTimes="{_kt([0, ERASE1 + .02, ERASE1 + .03, DRAW0 - .03, DRAW0 - .02, LOOP])}" '
+            f'dur="{LOOP}s" repeatCount="indefinite"/>')
+
+def _dot_anim(r=21.15):
+    times = [0, ERASE1, DOTS_OUT, DOTS_IN - 0.3, DOTS_IN - 0.1, DOTS_IN, LOOP]
+    vals = [r, r, 0, 0, r * 1.15, r, r]
+    return (f'<animate attributeName="r" values="{";".join(f"{x:.2f}" for x in vals)}" keyTimes="{_kt(times)}" dur="{LOOP}s" '
+            f'repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 1 1;0 0 1 1;.2 0 0 1;.4 0 .2 1;0 0 1 1"/>')
+
 def mark(cx, cy, size, col='#fff'):
-    """My mark, holding still, then a springy 180 degree turn (about a 5 s loop, like the profile picture)."""
+    """My profile picture as in the final DiM-profile.gif: hold, springy half turn, erase, redraw."""
     s = size / VB
+    LD, LT, LB = _length(D_PATH), _length(I_TOP), _length(I_BOT)
+    d_stroke = f'<path d="{D_PATH}"' + _stroke_anim(LD, True) + '</path>'
+    strokes = (d_stroke + f'<g transform="rotate(180 {CX} {CY})">{d_stroke}</g>'
+               + f'<path d="{I_TOP}"' + _stroke_anim(LT, False) + '</path>'
+               + f'<path d="{I_BOT}"' + _stroke_anim(LB, True) + '</path>')
+    dot = f'<circle cx="472.45" cy="88.50" r="21.15" fill="{col}" stroke="none">{_dot_anim()}</circle>'
     g = (f'<g fill="none" stroke="{col}" stroke-width="42.3" stroke-linecap="round" stroke-linejoin="round">'
-         f'<path d="{D_PATH}"/><path d="{D_PATH}" transform="rotate(180 {CX} {CY})"/><path d="{I_PATH}"/>'
-         f'<circle cx="472.45" cy="88.50" r="21.15" fill="{col}" stroke="none"/>'
-         f'<circle cx="472.45" cy="88.50" r="21.15" fill="{col}" stroke="none" transform="rotate(180 {CX} {CY})"/></g>')
-    spin = (f'<animateTransform attributeName="transform" type="rotate" dur="5.08s" repeatCount="indefinite" '
-            f'keyTimes="0;0.45;0.58;0.66;0.74;0.82;1" values="0 {CX} {CY};0 {CX} {CY};197 {CX} {CY};175 {CX} {CY};182 {CX} {CY};180 {CX} {CY};180 {CX} {CY}" '
-            f'calcMode="spline" keySplines="0 0 1 1;0.2 0 0 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0 0 1 1"/>')
+         f'{strokes}{dot}<g transform="rotate(180 {CX} {CY})">{dot}</g></g>')
+    times, vals = _spin_values()
+    spin = (f'<animateTransform attributeName="transform" type="rotate" dur="{LOOP}s" repeatCount="indefinite" '
+            f'keyTimes="{_kt(times)}" values="{";".join(f"{v:.2f} {CX} {CY}" for v in vals)}"/>')
     return f'<g transform="translate({cx - CX * s:.2f} {cy - CY * s:.2f}) scale({s:.5f})"><g>{spin}{g}</g></g>'
 
 # Material 3 Expressive style shapes, drawn as polar curves
