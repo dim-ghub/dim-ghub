@@ -19,7 +19,7 @@
       "glyph": "clover4",
       "stars": false,
       "items": [
-        {"name": "DiMension", "blurb": "Discord server", "url": ""},
+        {"name": "DiMension", "blurb": "Discord server", "url": "https://discord.gg/9WnMtndyjx"},
         {"name": "Bibata-Caelestia", "blurb": "cursors", "repo": "dim-ghub/Bibata-Caelestia"},
         {"name": "Caelestia-Grub", "blurb": "boot menu", "repo": "dim-ghub/Caelestia-Grub"},
         {"name": "Caelestia-Plymouth", "blurb": "boot splash", "repo": "dim-ghub/Caelestia-Plymouth"}
